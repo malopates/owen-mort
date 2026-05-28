@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tuer Owen</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    img {
+      max-width: 100vw;
+      max-height: 100vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<img id="img" src="image1.jpg" />
+
+<script>
+  const img = document.getElementById("img");
+
+  const original = "image1.jpg";
+  const temp = "image2.jpg";
+
+  let busy = false;
+
+  img.addEventListener("click", () => {
+    if (busy) return;
+
+    busy = true;
+    img.src = temp;
+
+    setTimeout(() => {
+      img.src = original;
+      busy = false;
+    }, 3000);
+  });
+</script>
+
+</body>
+</html>
